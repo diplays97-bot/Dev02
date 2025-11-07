@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev's Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s infinite linear;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        .profile-img-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #4cc9f0;
+            box-shadow: 0 0 25px rgba(76, 201, 240, 0.5);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1);
+        }
+
+        .title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #4cc9f0, #f72585);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(76, 201, 240, 0.3); }
+            to { text-shadow: 0 0 20px rgba(247, 37, 133, 0.5), 0 0 30px rgba(247, 37, 133, 0.3); }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #b8c1ec;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-discord {
+            background: linear-gradient(45deg, #5865F2, #4752c4);
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4);
+        }
+
+        .btn-message {
+            background: linear-gradient(45deg, #f72585, #b5179e);
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.4);
+        }
+
+        .btn-youtube {
+            background: linear-gradient(45deg, #FF0000, #CC0000);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .skills {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .skills h2 {
+            margin-bottom: 15px;
+            color: #4cc9f0;
+            font-size: 1.8rem;
+        }
+
+        .skills p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        .ask-me {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff9a00, #ff6a00);
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(255, 106, 0, 0.4);
+            animation: pulse 2s infinite;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .ask-me:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 106, 0, 0.6);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #b8c1ec;
+            opacity: 0.8;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+            }
+            
+            .profile-img-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="profile-img-container">
+                <img src="https://images-ext-1.discordapp.net/external/NRZLqW_YHNxBuMLrbmtYT-Ei633fVU73wJf4d08Ba4M/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1380490442679783516/a45e811433f0b16879829a19a41c294d.png?format=webp&quality=lossless&width=225&height=225" alt="Profile Image" class="profile-img">
+            </div>
+            <h1 class="title">! Dev !</h1>
+            <p class="tagline">Full Stack Developer & Content Creator</p>
+            
+            <div class="buttons">
+                <a href="https://discord.gg/uH7x3rw7WR" class="btn btn-discord" target="_blank">
+                    <i class="fab fa-discord"></i> Join My Discord
+                </a>
+                <a href="https://discord.gg/uH7x3rw7WR" class="btn btn-message" target="_blank">
+                    <i class="fas fa-envelope"></i> Message Me
+                </a>
+                <a href="https://www.youtube.com/@medev02" class="btn btn-youtube" target="_blank">
+                    <i class="fab fa-youtube"></i> My YouTube
+                </a>
+            </div>
+            
+            <div class="skills">
+                <h2>Skills</h2>
+                <p>Discord Server Dev, Discord Bot Development & YouTube Content Creation</p>
+                <a href="https://discord.gg/uH7x3rw7WR" class="ask-me" target="_blank">Ask Me Anything 🔥</a>
+            </div>
+            
+            <div class="footer">
+                © Made By Dev !
+            </div>
+        </div>
+    </div>
+
+    <!-- YouTube Music Embed - Hidden -->
+    <iframe id="youtubeMusic" width="0" height="0" src="https://www.youtube.com/embed/1Rtecm3yyPo?autoplay=1&loop=1&playlist=1Rtecm3yyPo" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display: none;"></iframe>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Music will auto-play from the hidden YouTube iframe
+            // No music control button as requested
+            
+            // Add a small delay to ensure the iframe is loaded before trying to play
+            setTimeout(function() {
+                const iframe = document.getElementById('youtubeMusic');
+                if (iframe) {
+                    iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
